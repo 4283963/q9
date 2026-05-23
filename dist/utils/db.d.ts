@@ -1,0 +1,43 @@
+import type { LogEntry, PreparationRecord, MintRecord, FailedMint } from './types';
+export declare class Database {
+    private dbPath;
+    private tempPath;
+    private db;
+    private lock;
+    private writeQueue;
+    constructor(dbPath?: string);
+    private ensureDBFile;
+    private atomicWriteSync;
+    private load;
+    private isValidStateDB;
+    private save;
+    private drainWriteQueue;
+    private log;
+    logInfo(module: string, message: string, data?: Record<string, unknown>): Promise<void>;
+    logWarn(module: string, message: string, data?: Record<string, unknown>): Promise<void>;
+    logError(module: string, message: string, data?: Record<string, unknown>): Promise<void>;
+    logSuccess(module: string, message: string, data?: Record<string, unknown>): Promise<void>;
+    addPreparation(record: PreparationRecord): Promise<void>;
+    updatePreparation(id: string, updates: Partial<PreparationRecord>): Promise<void>;
+    getPreparation(id: string): PreparationRecord | undefined;
+    getPreparationsByStatus(status: PreparationRecord['status']): PreparationRecord[];
+    getAllPreparations(): PreparationRecord[];
+    addMint(record: MintRecord): Promise<void>;
+    updateMint(id: string, updates: Partial<MintRecord>): Promise<void>;
+    getMint(id: string): MintRecord | undefined;
+    getMintByTxHash(txHash: string): MintRecord | undefined;
+    getAllMints(): MintRecord[];
+    addFailedMint(record: FailedMint): Promise<void>;
+    removeFailedMint(id: string): Promise<void>;
+    incrementFailedMintRetry(id: string): Promise<void>;
+    getFailedMints(): FailedMint[];
+    getLogs(limit?: number): LogEntry[];
+    clearLogs(): Promise<void>;
+    getStats(): {
+        totalPreparations: number;
+        totalMints: number;
+        confirmedMints: number;
+        failedMints: number;
+        pendingMints: number;
+    };
+}

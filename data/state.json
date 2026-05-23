@@ -1,0 +1,13 @@
+{
+  "preparations": [],
+  "mints": [],
+  "failedMints": [],
+  "logs": [
+    {
+      "timestamp": 1779433718081,
+      "level": "success",
+      "module": "GlobalHandler",
+      "message": "CLI 命令执行完成"
+    }
+  ]
+}
